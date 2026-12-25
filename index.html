@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#176b50">
+<title>تسيير المخبزة</title>
+<style>
+:root{--green:#176b50;--bg:#f4f6f5;--card:#fff;--muted:#66736d;--line:#e4e9e6;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Tahoma,sans-serif;color:#18231e}
+header{background:var(--green);color:white;padding:20px 16px 16px;border-radius:0 0 22px 22px}
+header h1{font-size:22px;margin:0 0 5px}header p{margin:0;font-size:12px;opacity:.85}
+nav{display:flex;gap:7px;overflow:auto;padding:12px 10px;position:sticky;top:0;background:var(--bg);z-index:2}
+nav button{white-space:nowrap;border:0;border-radius:20px;padding:10px 14px;background:#e4ebe7;color:#254237;font-weight:bold}
+nav button.active{background:var(--green);color:#fff}
+main{padding:0 12px 28px;max-width:760px;margin:auto}.page{display:none}.page.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 2px 8px #102d1b08}
+h2{font-size:17px;margin:3px 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.metric{background:#f0f6f2;border-radius:12px;padding:12px}.metric small{display:block;color:var(--muted);margin-bottom:6px}.metric strong{font-size:18px}
+label{display:block;font-size:13px;color:#46564e;margin:10px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #d8e1db;border-radius:10px;background:#fff;font-size:15px;color:#18231e}
+button.primary{border:0;background:var(--green);color:white;padding:12px 16px;border-radius:11px;font-weight:bold;width:100%;margin-top:12px;font-size:15px}
+button.secondary{border:1px solid var(--line);background:#f7faf8;padding:9px 12px;border-radius:9px}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.muted{color:var(--muted);font-size:12px}.amount{font-weight:bold;color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:right;padding:9px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+.danger{color:var(--red)}.pill{display:inline-block;background:#eaf4ee;color:var(--green);padding:4px 8px;border-radius:20px;font-size:11px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button{flex:1}
+.empty{text-align:center;color:var(--muted);padding:18px}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+</style></head>
+<body>
+<header><h1>🥖 تسيير المخبزة</h1><p>إدارة المبيعات والمصاريف والأرباح · الدينار الجزائري</p></header>
+<nav>
+<button class="active" data-page="home">الرئيسية</button><button data-page="daily">حساب اليوم</button><button data-page="sweets">الحلويات</button><button data-page="expenses">المصاريف</button><button data-page="reports">التقارير</button><button data-page="backup">النسخ الاحتياطي</button>
+</nav>
+<main>
+<section id="home" class="page active">
+ <div class="card"><h2>ملخص اليوم</h2><label>تاريخ الحساب</label><input type="date" id="homeDate">
+ <div class="grid" style="margin-top:12px">
+  <div class="metric"><small>مبيعات الخبز</small><strong id="hBread">0 دج</strong></div>
+  <div class="metric"><small>مبيعات الحلويات</small><strong id="hSweet">0 دج</strong></div>
+  <div class="metric"><small>مجموع المصاريف</small><strong id="hExpense">0 دج</strong></div>
+  <div class="metric"><small>الربح الصافي التقديري</small><strong id="hProfit">0 دج</strong></div>
+ </div></div>
+ <div class="card"><h2>نظام الأسبوع</h2><p>الأسبوع المحاسبي من السبت إلى الخميس. الجمعة يوم مستقل ويمكن تسجيل عملياته دون إضافتها إلى أسبوع العمل.</p><div class="pill" id="weekLabel">—</div></div>
+ <div class="card"><h2>تنبيه محاسبي</h2><p class="muted">مشتريات الحلويات تُسجل كمخزون، ولا تُخصم كلها كمصروف عند الشراء. تُحسب تكلفة القطع المباعة أو التالفة عند حساب الربح لتجنب الخصم المزدوج.</p></div>
+</section>
+
+<section id="daily" class="page">
+ <div class="card"><h2>مبيعات الخبز المنتج بالمخبزة</h2>
+ <label>تاريخ البيع</label><input type="date" id="breadDate">
+ <label>طريقة التسجيل</label><select id="breadMode"><option value="qty">الكمية × سعر الحبة</option><option value="direct">إجمالي المبلغ مباشرة</option></select>
+ <div id="breadQtyFields" class="row"><div><label>عدد الحبات</label><input id="breadQty" type="number" min="0" placeholder="0"></div><div><label>سعر الحبة (دج)</label><input id="breadPrice" type="number" min="0" placeholder="0"></div></div>
+ <div id="breadDirectField" style="display:none"><label>إجمالي المبيعات (دج)</label><input id="breadDirect" type="number" min="0" placeholder="0"></div>
+ <button class="primary" id="saveBread">حفظ مبيعات الخبز</button></div>
+ <div class="card"><h2>ملخص اليوم المختار</h2><label>التاريخ</label><input type="date" id="dailyViewDate">
+ <div class="grid"><div class="metric"><small>الخبز</small><strong id="dBread">0 دج</strong></div><div class="metric"><small>الحلويات</small><strong id="dSweet">0 دج</strong></div></div>
+ <div id="dailyLines"></div></div>
+</section>
+
+<section id="sweets" class="page">
+ <div class="card"><h2>إضافة نوع حلوى / تسجيل شراء</h2>
+ <label>اسم الحلوى</label><input id="sweetName" placeholder="مثلاً: ميلفاي">
+ <div class="row"><div><label>الكمية المشتراة</label><input id="buyQty" type="number" min="1" placeholder="0"></div><div><label>سعر شراء القطعة (دج)</label><input id="buyPrice" type="number" min="0" placeholder="0"></div></div>
+ <label>سعر بيع القطعة (دج)</label><input id="sellPrice" type="number" min="0" placeholder="0">
+ <label>تاريخ الشراء</label><input id="buyDate" type="date">
+ <button class="primary" id="addSweet">حفظ الحلوى والمشتريات</button></div>
+ <div class="card"><h2>تسجيل حركة حلوى</h2>
+ <label>نوع الحلوى</label><select id="sweetSelect"></select>
+ <label>نوع الحركة</label><select id="sweetAction"><option value="sold">بيع</option><option value="waste">تالف</option><option value="return">إرجاع للمورد</option></select>
+ <div class="row"><div><label>الكمية</label><input id="moveQty" type="number" min="1" placeholder="0"></div><div><label>التاريخ</label><input id="moveDate" type="date"></div></div>
+ <button class="primary" id="addMove">تسجيل الحركة</button><p class="muted">البيع يضيف الإيراد، والتالف يحسب خسارة بتكلفة الشراء، والمرتجع يخفض المخزون دون اعتباره بيعاً.</p></div>
+ <div class="card"><h2>المخزون والأرباح حسب النوع</h2><div id="sweetTable"></div></div>
+</section>
+
+<section id="expenses" class="page">
+ <div class="card"><h2>إضافة مصروف</h2>
+ <label>تاريخ المصروف</label><input id="expenseDate" type="date">
+ <label>نوع المصروف</label><select id="expenseType">
+ <option value="bread">تكلفة إنتاج الخبز (فرينة، خميرة، غاز الإنتاج...)</option>
+ <option value="general">مصاريف عامة (أجور، كراء، ماء، كهرباء...)</option>
+ <option value="other">مصروف آخر</option></select>
+ <label>التصنيف / البيان</label><input id="expenseName" placeholder="مثلاً: شراء 10 أكياس فرينة">
+ <label>المبلغ (دج)</label><input id="expenseAmount" type="number" min="0" placeholder="0">
+ <button class="primary" id="addExpense">حفظ المصروف</button></div>
+ <div class="card"><h2>سجل المصاريف</h2><div id="expenseTable"></div></div>
+</section>
+
+<section id="reports" class="page">
+ <div class="card"><h2>التقارير</h2><label>اختر تاريخاً داخل الفترة</label><input id="reportDate" type="date">
+ <div class="grid"><div class="metric"><small>مبيعات الخبز</small><strong id="rBread">0</strong></div><div class="metric"><small>مبيعات الحلويات</small><strong id="rSweet">0</strong></div><div class="metric"><small>تكلفة إنتاج الخبز</small><strong id="rBreadCost">0</strong></div><div class="metric"><small>تكلفة الحلويات المباعة والتالفة</small><strong id="rSweetCost">0</strong></div><div class="metric"><small>المصاريف العامة</small><strong id="rGeneral">0</strong></div><div class="metric"><small>الربح الصافي</small><strong id="rProfit">0</strong></div></div>
+ <hr><h2>الفترة الأسبوعية</h2><p class="muted">من السبت إلى الخميس، والجمعة مستقلة.</p><div id="weeklyReport"></div>
+ <hr><h2>ملخص الشهر</h2><div id="monthlyReport"></div></div>
+</section>
+
+<section id="backup" class="page">
+ <div class="card"><h2>النسخ الاحتياطي</h2><p>بياناتك محفوظة محلياً على الهاتف. أنشئ نسخة احتياطية بانتظام واحتفظ بها في مكان آمن.</p>
+ <button class="primary" id="exportData">تصدير نسخة احتياطية</button>
+ <label>استرجاع نسخة محفوظة</label><input type="file" id="importFile" accept="application/json">
+ <p class="muted">لا تحذف بيانات التطبيق قبل التأكد من نجاح تصدير النسخة.</p></div>
+ <div class="card"><h2>إدارة البيانات</h2><button class="secondary" id="clearData">مسح جميع البيانات</button><p class="muted">هذا الإجراء نهائي على هذا الهاتف. استخدمه فقط إذا كنت متأكداً وبعد أخذ نسخة احتياطية.</p></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id), money=n=>(Number(n)||0).toLocaleString('fr-FR',{maximumFractionDigits:2})+' دج';
+const today=()=>new Date().toISOString().slice(0,10);
+let db=JSON.parse(localStorage.getItem('bakeryDB')||'{"bread":[],"sweets":[],"moves":[],"expenses":[]}');
+function save(){localStorage.setItem('bakeryDB',JSON.stringify(db));refresh()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+['homeDate','breadDate','dailyViewDate','buyDate','moveDate','expenseDate','reportDate'].forEach(id=>$(id).value=today());
+$('homeDate').onchange=refresh;$('dailyViewDate').onchange=refresh;$('reportDate').onchange=refresh;
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.page).classList.add('active');refresh()});
+$('breadMode').onchange=()=>{let q=$('breadMode').value==='qty';$('breadQtyFields').style.display=q?'flex':'none';$('breadDirectField').style.display=q?'none':'block'};
+$('saveBread').onclick=()=>{let date=$('breadDate').value,mode=$('breadMode').value,amount=mode==='qty'?(+ $('breadQty').value)*(+ $('breadPrice').value):+$('breadDirect').value;if(!date||!amount||amount<0){alert('أدخل تاريخاً ومبلغاً صحيحاً');return}db.bread.push({date,amount,qty:mode==='qty'?+$('breadQty').value:null,price:mode==='qty'?+$('breadPrice').value:null});save();alert('تم حفظ مبيعات الخبز')};
+$('addSweet').onclick=()=>{let name=$('sweetName').value.trim(),qty=+$('buyQty').value,buy=+$('buyPrice').value,sell=+$('sellPrice').value;if(!name||qty<=0||buy<0||sell<0){alert('أكمل بيانات الحلوى');return}let s=db.sweets.find(x=>x.name.toLowerCase()===name.toLowerCase());if(!s){s={id:Date.now(),name,buyPrice:buy,sellPrice:sell,stock:0};db.sweets.push(s)}s.buyPrice=buy;s.sellPrice=sell;s.stock+=qty;s.purchases=(s.purchases||0)+qty;s.buyCost=(s.buyCost||0)+qty*buy;db.moves.push({sweetId:s.id,date:$('buyDate').value,action:'purchase',qty,cost:buy});save();$('sweetName').value='';$('buyQty').value='';alert('تم تسجيل الحلوى والمشتريات')};
+$('addMove').onclick=()=>{let id=+$('sweetSelect').value,s=db.sweets.find(x=>x.id===id),qty=+$('moveQty').value,action=$('sweetAction').value,date=$('moveDate').value;if(!s||qty<=0||!date){alert('اختر الحلوى وأدخل الكمية والتاريخ');return}if(qty>s.stock){alert('الكمية أكبر من المخزون المتاح: '+s.stock);return}s.stock-=qty;db.moves.push({sweetId:id,date,action,qty,cost:s.buyPrice});save();$('moveQty').value='';alert('تم تسجيل الحركة')};
+$('addExpense').onclick=()=>{let date=$('expenseDate').value,amount=+$('expenseAmount').value,name=$('expenseName').value.trim(),type=$('expenseType').value;if(!date||amount<=0||!name){alert('أدخل بيانات المصروف كاملة');return}db.expenses.push({date,amount,name,type});save();$('expenseAmount').value='';$('expenseName').value='';alert('تم حفظ المصروف')};
+function sums(start,end){let inRange=d=>d>=start&&d<=end;let bread=db.bread.filter(x=>inRange(x.date)).reduce((a,x)=>a+x.amount,0);let moves=db.moves.filter(x=>inRange(x.date));let sweetSales=moves.filter(x=>x.action==='sold').reduce((a,x)=>a+x.qty*(db.sweets.find(s=>s.id===x.sweetId)?.sellPrice||0),0);let sweetCost=moves.filter(x=>['sold','waste'].includes(x.action)).reduce((a,x)=>a+x.qty*x.cost,0);let breadCost=db.expenses.filter(x=>inRange(x.date)&&x.type==='bread').reduce((a,x)=>a+x.amount,0);let general=db.expenses.filter(x=>inRange(x.date)&&x.type!=='bread').reduce((a,x)=>a+x.amount,0);return {bread,sweetSales,sweetCost,breadCost,general,profit:bread-breadCost+sweetSales-sweetCost-general,expenses:breadCost+general}}
+function startWeek(date){let d=new Date(date+'T12:00:00'),day=d.getDay(),diff=day===5? -6 : (day===6?0:-(day+1));d.setDate(d.getDate()+diff);return d.toISOString().slice(0,10)}
+function plusDays(s,n){let d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+function refresh(){
+ let date=$('homeDate').value||today(),daySum=sums(date,date);$('hBread').textContent=money(daySum.bread);$('hSweet').textContent=money(daySum.sweetSales);$('hExpense').textContent=money(daySum.expenses);$('hProfit').textContent=money(daySum.profit);
+ let ws=startWeek(date);$('weekLabel').textContent='الأسبوع: '+ws+' إلى '+plusDays(ws,5)+(new Date(date+'T12:00:00').getDay()===5?' · الجمعة مستقلة':'');
+ let dv=$('dailyViewDate').value||today(),ds=sums(dv,dv);$('dBread').textContent=money(ds.bread);$('dSweet').textContent=money(ds.sweetSales);
+ $('dailyLines').innerHTML='<p class="muted">إجمالي المبيعات: '+money(ds.bread+ds.sweetSales)+' · الربح التقديري: '+money(ds.profit)+'</p>';
+ $('sweetSelect').innerHTML=db.sweets.map(s=>`<option value="${s.id}">${esc(s.name)} (المخزون: ${s.stock})</option>`).join('')||'<option value="">لا توجد حلويات بعد</option>';
+ $('sweetTable').innerHTML=db.sweets.length?'<table><tr><th>الحلوى</th><th>المخزون</th><th>شراء</th><th>بيع</th><th>الربح/قطعة</th></tr>'+db.sweets.map(s=>`<tr><td>${esc(s.name)}</td><td>${s.stock}</td><td>${money(s.buyPrice)}</td><td>${money(s.sellPrice)}</td><td>${money(s.sellPrice-s.buyPrice)}</td></tr>`).join('')+'</table>':'<div class="empty">لم تتم إضافة حلويات بعد</div>';
+ $('expenseTable').innerHTML=db.expenses.length?'<table><tr><th>التاريخ</th><th>البيان</th><th>المبلغ</th></tr>'+db.expenses.slice().reverse().map(e=>`<tr><td>${e.date}</td><td>${esc(e.name)}</td><td>${money(e.amount)}</td></tr>`).join('')+'</table>':'<div class="empty">لا توجد مصاريف مسجلة</div>';
+ let rd=$('reportDate').value||today(),r=sums(rd,rd);$('rBread').textContent=money(r.bread);$('rSweet').textContent=money(r.sweetSales);$('rBreadCost').textContent=money(r.breadCost);$('rSweetCost').textContent=money(r.sweetCost);$('rGeneral').textContent=money(r.general);$('rProfit').textContent=money(r.profit);
+ let w=startWeek(rd),we=plusDays(w,5),wr=sums(w,we);$('weeklyReport').innerHTML=`<p>من السبت ${w} إلى الخميس ${we}</p><b>مبيعات الخبز والحلويات: ${money(wr.bread+wr.sweetSales)}</b><p>المصاريف والتكاليف: ${money(wr.breadCost+wr.sweetCost+wr.general)}</p><p class="amount">الربح الأسبوعي: ${money(wr.profit)}</p>`;
+ let m=rd.slice(0,7),mr=sums(m+'-01',m+'-31');$('monthlyReport').innerHTML=`<p>إجمالي المبيعات: ${money(mr.bread+mr.sweetSales)}</p><p>الربح الشهري: <b class="amount">${money(mr.profit)}</b></p>`;
+}
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bakery-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};
+$('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.bread||!x.sweets||!x.moves||!x.expenses)throw 0;db=x;save();alert('تم استرجاع النسخة')}catch(_){alert('ملف النسخة غير صالح')}};r.readAsText(f)};
+$('clearData').onclick=()=>{if(confirm('هل أنت متأكد من مسح جميع الحسابات؟')){db={bread:[],sweets:[],moves:[],expenses:[]};save()}};
+refresh();
+</script></body></html>
