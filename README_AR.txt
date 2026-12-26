@@ -16,11 +16,9 @@
 يجب إدخال تكلفة إنتاج الخبز في فئة "تكلفة إنتاج الخبز"، وعدم إدخال مشتريات الحلويات كمصروف عام؛ فهي تدار كمخزون لتجنب الخصم المزدوج.
 
 بناء APK عبر GitHub:
-1. فك ضغط الملف.
-2. ارفع محتويات مجلد BakeryManager إلى مستودع GitHub جديد.
-3. افتح تبويب Actions.
-4. اختر Build Bakery Manager APK ثم Run workflow (أو انتظر البناء بعد push).
-5. بعد نجاح البناء افتح النتيجة، ثم Artifacts وحمّل BakeryManager-debug-apk.
-6. فك ضغط ملف artifact وثبّت app-debug.apk على Android.
+1. ارفع المشروع إلى GitHub مع الحفاظ على بنية الملفات.
+2. افتح تبويب Actions واختر Build Bakery Manager APK ثم Run workflow، أو ادفع التغييرات إلى فرع main.
+3. بعد نجاح البناء افتح النتيجة، ثم Artifacts وحمّل BakeryManager-debug-apk.
+4. فك ضغط ملف artifact وثبّت app-debug.apk على Android.
 
 يتطلب البناء اتصال إنترنت في GitHub Actions. هذا الأرشيف ليس APK جاهزاً.
